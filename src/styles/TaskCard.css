@@ -1,0 +1,398 @@
+.task-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e5e7eb;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: slideInTask 0.4s ease;
+  position: relative;
+}
+
+.task-card:hover {
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+  transform: translateY(-4px);
+  border-color: #d1d5db;
+}
+
+.task-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.task-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0;
+  flex: 1;
+  line-height: 1.4;
+  word-break: break-word;
+  letter-spacing: -0.2px;
+  transition: color 0.2s ease;
+}
+
+.task-card:hover .task-title {
+  color: #374151;
+}
+
+.task-menu-btn {
+  background: transparent;
+  border: none;
+  color: #9ca3af;
+  cursor: pointer;
+  font-size: 1.25rem;
+  padding: 0;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.task-card:hover .task-menu-btn {
+  opacity: 1;
+  pointer-events: auto;
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.task-menu-btn:hover {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.task-menu-btn:active {
+  transform: scale(0.95);
+}
+
+.task-description {
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin: 0 0 0.75rem 0;
+  line-height: 1.6;
+  word-break: break-word;
+  padding: 0.75rem;
+  background: #f9fafb;
+  border-radius: 8px;
+  border-left: 3px solid #dbeafe;
+}
+
+.task-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+  gap: 0.5rem;
+}
+
+.task-date {
+  font-size: 0.8rem;
+  color: #9ca3af;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.task-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn {
+  padding: 0.5rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Button Variants */
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  min-width: 120px;
+  font-size: 0.95rem;
+  padding: 0.625rem 1.25rem;
+}
+
+.btn-primary:hover:not(:disabled) {
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: #e5e7eb;
+  color: #374151;
+  border: 1px solid #d1d5db;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #d1d5db;
+  border-color: #9ca3af;
+}
+
+.btn-secondary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-move {
+  background: #dbeafe;
+  color: #0369a1;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.btn-move:hover:not(:disabled) {
+  background: #bfdbfe;
+  color: #0284c7;
+  transform: scale(1.1);
+}
+
+.btn-move-prev {
+  transform-origin: center;
+}
+
+.btn-move-next {
+  transform-origin: center;
+}
+
+.btn-edit {
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 1.1rem;
+}
+
+.btn-edit:hover:not(:disabled) {
+  background: #fde68a;
+  color: #78350f;
+  transform: scale(1.1);
+}
+
+.btn-delete {
+  background: #fee2e2;
+  color: #991b1b;
+  font-size: 1.1rem;
+}
+
+.btn-delete:hover:not(:disabled) {
+  background: #fecaca;
+  color: #7f1d1d;
+  transform: scale(1.1);
+}
+
+.btn-danger {
+  background: #ef4444;
+  color: white;
+  padding: 0.625rem 1.25rem;
+  min-width: auto;
+  font-size: 0.95rem;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #dc2626;
+  box-shadow: 0 6px 16px rgba(239, 68, 68, 0.3);
+  transform: translateY(-1px);
+}
+
+.btn-lg {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  min-width: auto;
+}
+
+/* Delete Confirmation */
+.delete-confirmation {
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-top: 0.5rem;
+  animation: slideInFromBottom 0.3s ease;
+}
+
+.delete-confirmation p {
+  margin: 0 0 0.75rem 0;
+  color: #991b1b;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.confirmation-buttons {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+.confirmation-buttons .btn {
+  min-width: 80px;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+/* Animations */
+@keyframes slideInTask {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInFromBottom {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .task-card {
+    padding: 1rem;
+  }
+
+  .task-title {
+    font-size: 0.95rem;
+  }
+
+  .task-description {
+    font-size: 0.85rem;
+    padding: 0.65rem;
+  }
+
+  .btn {
+    padding: 0.4rem;
+    min-width: 28px;
+    height: 28px;
+    font-size: 0.85rem;
+  }
+
+  .btn-primary,
+  .btn-danger {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .btn-lg {
+    padding: 0.65rem 1.25rem;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .task-card {
+    padding: 0.875rem;
+  }
+
+  .task-title {
+    font-size: 0.9rem;
+  }
+
+  .task-description {
+    font-size: 0.8rem;
+    padding: 0.6rem;
+  }
+
+  .task-actions {
+    gap: 0.35rem;
+  }
+
+  .action-buttons {
+    gap: 0.35rem;
+  }
+
+  .btn {
+    padding: 0.35rem;
+    min-width: 24px;
+    height: 24px;
+    font-size: 0.8rem;
+  }
+
+  .btn-move {
+    font-size: 0.9rem;
+  }
+
+  .btn-edit,
+  .btn-delete {
+    font-size: 1rem;
+  }
+
+  .task-date {
+    font-size: 0.75rem;
+  }
+
+  .confirmation-buttons .btn {
+    min-width: 70px;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* Focus and Active states */
+.btn:focus-visible {
+  outline: 2px solid #fbbf24;
+  outline-offset: 2px;
+}
+
+/* Accessibility: High contrast mode */
+@media (prefers-contrast: more) {
+  .task-card {
+    border-width: 2px;
+  }
+
+  .btn {
+    border-width: 2px;
+  }
+}
+
+/* Accessibility: Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .task-card,
+  .btn,
+  .task-menu-btn,
+  .delete-confirmation {
+    animation: none;
+    transition: none;
+  }
+}

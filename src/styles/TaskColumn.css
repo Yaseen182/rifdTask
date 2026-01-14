@@ -1,0 +1,248 @@
+.task-column {
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+  animation: fadeIn 0.6s ease;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+  min-height: 600px;
+}
+
+.task-column:hover {
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Column Status Variants */
+.column-todo {
+  border-top: 3px solid #ef4444;
+}
+
+.column-in_progress {
+  border-top: 3px solid #f59e0b;
+}
+
+.column-done {
+  border-top: 3px solid #10b981;
+}
+
+.column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  transition: all 0.3s ease;
+}
+
+.task-column:hover .column-header {
+  background: linear-gradient(135deg, #f3f4f6 0%, #ececf1 100%);
+}
+
+.column-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.column-title h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0;
+  letter-spacing: -0.3px;
+}
+
+.status-icon {
+  font-size: 1.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.6s ease;
+}
+
+.task-count {
+  background: #e5e7eb;
+  color: #374151;
+  font-weight: 700;
+  font-size: 0.875rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 20px;
+  min-width: 2rem;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.task-column:hover .task-count {
+  background: #d1d5db;
+}
+
+.tasks-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: rgba(255, 255, 255, 0.5);
+  position: relative;
+}
+
+/* Custom scrollbar for tasks container */
+.tasks-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.tasks-container::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+}
+
+.tasks-container::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 10px;
+  transition: background 0.2s ease;
+}
+
+.tasks-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  text-align: center;
+  color: #9ca3af;
+  padding: 2rem;
+  flex: 1;
+}
+
+.empty-message {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #6b7280;
+  margin: 0 0 0.5rem 0;
+  letter-spacing: -0.2px;
+}
+
+.empty-hint {
+  font-size: 0.9rem;
+  color: #9ca3af;
+  margin: 0;
+  line-height: 1.5;
+  max-width: 200px;
+}
+
+.tasks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 0.5rem 0;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .task-column {
+    min-height: 500px;
+  }
+
+  .column-title h2 {
+    font-size: 1.1rem;
+  }
+
+  .status-icon {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .task-column {
+    min-height: 400px;
+  }
+
+  .column-header {
+    padding: 1.25rem 1rem;
+  }
+
+  .column-title h2 {
+    font-size: 1rem;
+  }
+
+  .status-icon {
+    font-size: 1.35rem;
+  }
+
+  .tasks-container {
+    padding: 0.75rem;
+    gap: 0.75rem;
+  }
+
+  .empty-state {
+    min-height: 150px;
+    padding: 1rem;
+  }
+
+  .empty-message {
+    font-size: 1rem;
+  }
+
+  .empty-hint {
+    font-size: 0.85rem;
+    max-width: 180px;
+  }
+}
+
+@media (max-width: 480px) {
+  .task-column {
+    min-height: 300px;
+  }
+
+  .column-header {
+    padding: 1rem 0.75rem;
+  }
+
+  .column-title h2 {
+    font-size: 0.95rem;
+  }
+
+  .status-icon {
+    font-size: 1.25rem;
+  }
+
+  .task-count {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+  }
+
+  .tasks-container {
+    padding: 0.5rem;
+  }
+}
+
+/* Animation for adding tasks */
+@keyframes slideInTask {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tasks-list > * {
+  animation: slideInTask 0.3s ease;
+}
